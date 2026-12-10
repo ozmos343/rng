@@ -85,14 +85,24 @@ section.card {
   text-decoration: none;
 }
 .chrome-url:hover { color: var(--text); }
-.preview-frame {
+/* Preview is scale-to-fit: the generated page lays out at a fixed 900px
+   (its natural width — .wrap max-width is 900px) and the iframe is
+   scaled down to the frame width, so the whole page is always visible
+   instead of being cropped at the right edge on narrow screens.
+   The scaler's height is set from JS (layout height x scale). */
+.preview-scaler {
+  position: relative;
+  overflow: hidden;
   width: 100%;
-  height: 430px;
+}
+.preview-frame {
+  width: 900px;
+  height: 620px;
   border: 0;
   display: block;
   background: #fff;
+  transform-origin: 0 0;
 }
-@media (min-width: 640px) { .preview-frame { height: 520px; } }
 .preview-empty {
   display: flex;
   align-items: center;

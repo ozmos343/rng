@@ -20,6 +20,10 @@ const THEME_LABELS = {
 };
 const HISTORY_KEY = 'rwg-history-v1';
 const HISTORY_LIMIT = 30;
+// Preview scale-to-fit: the iframe lays out at this fixed width and is
+// scaled down to the frame width so the whole generated page is visible.
+const PREVIEW_LAYOUT_WIDTH = 900;
+const PREVIEW_LAYOUT_HEIGHT = 620;
 
 const settings = { theme: 'random', density: 'random', text: 'random', images: 'random', chaos: 'random' };
 let current = null;
@@ -129,6 +133,7 @@ function setCurrent(site) {
   const frame = $('#preview-frame');
   frame.style.display = 'block';
   frame.src = site.siteUrl;
+  fitPreview();
   const urlLink = $('#site-url');
   urlLink.href = site.siteUrl;
   urlLink.textContent = site.siteUrl;
@@ -150,6 +155,16 @@ function setCurrent(site) {
   $('#site-rolled').textContent = `rolled ${new Date(site.createdAt).toLocaleString()}`;
   $('#destroy-btn').href = site.destroyUrl;
   $('#generate-btn').textContent = '↻ REGENERATE — ROLL A NEW ONE';
+}
+
+function fitPreview() {
+  const scaler = $('#preview-scaler');
+  const frame = $('#preview-frame');
+  if (!scaler || !frame) return;
+  if (frame.style.display === 'none') { scaler.style.height = ''; return; }
+  const scale = Math.min(1, scaler.clientWidth / PREVIEW_LAYOUT_WIDTH);
+  frame.style.transform = `scale(${scale})`;
+  scaler.style.height = `${Math.round(PREVIEW_LAYOUT_HEIGHT * scale)}px`;
 }
 
 async function generate() {
@@ -260,6 +275,8 @@ function init() {
   });
   syncControls();
   renderHistory();
+  window.addEventListener('resize', fitPreview);
+  fitPreview();
   // If there is history and no current site, the newest one previews while the roll runs.
   const hist = loadHistory();
   if (hist.length) setCurrent(hist[0]);
