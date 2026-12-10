@@ -7,7 +7,10 @@
 // - the live query string for the current settings is shown; images/chaos
 //   appear only when pinned.
 // - Past generations live in localStorage (limit 30, newest first), each
-//   with Preview / Open / Destroy.
+//   with Preview / Open / Destroy. A site is recorded the moment it is
+//   displayed (setCurrent), so a roll is never lost if the async
+//   generate() continuation is interrupted — the load-time auto-roll
+//   counts exactly like a manual regenerate.
 'use strict';
 
 const $ = (s) => document.querySelector(s);
@@ -108,7 +111,7 @@ function renderHistory() {
     preview.type = 'button';
     preview.className = 'btn-ghost';
     preview.textContent = 'Preview';
-    preview.addEventListener('click', () => setCurrent(site));
+    preview.addEventListener('click', () => setCurrent(site, { record: false }));
     const open = document.createElement('a');
     open.className = 'btn btn-ghost';
     open.href = site.siteUrl;
@@ -127,8 +130,16 @@ function renderHistory() {
   });
 }
 
-function setCurrent(site) {
+function recordInHistory(site) {
+  const list = loadHistory().filter((s) => s.slug !== site.slug);
+  list.unshift(site);
+  saveHistory(list);
+  renderHistory();
+}
+
+function setCurrent(site, { record = true } = {}) {
   current = site;
+  if (record) recordInHistory(site);
   $('#preview-empty').style.display = 'none';
   const frame = $('#preview-frame');
   frame.style.display = 'block';
@@ -188,10 +199,6 @@ async function generate() {
     if (!res.ok) throw new Error(`generate failed (${res.status})`);
     const site = await res.json();
     setCurrent(site);
-    const list = loadHistory().filter((s) => s.slug !== site.slug);
-    list.unshift(site);
-    saveHistory(list);
-    renderHistory();
   } catch (err) {
     const box = $('#generate-error');
     box.textContent = 'Something went wrong rolling that site — try again.';
@@ -278,8 +285,9 @@ function init() {
   window.addEventListener('resize', fitPreview);
   fitPreview();
   // If there is history and no current site, the newest one previews while the roll runs.
+  // It is already recorded, so restore it without re-recording.
   const hist = loadHistory();
-  if (hist.length) setCurrent(hist[0]);
+  if (hist.length) setCurrent(hist[0], { record: false });
   generate();
 }
 
