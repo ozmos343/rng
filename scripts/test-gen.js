@@ -3,6 +3,7 @@
 const gen = require('../api/_gen');
 const siteHandler = require('../api/site');
 const generateHandler = require('../api/generate');
+const directHandler = require('../api/direct');
 
 function mockRes() {
   return {
@@ -67,6 +68,26 @@ check('chaos words', gen.chaosWord(0) === 'zen garden' && gen.chaosWord(10) === 
   check('destroyUrl embeds absolute siteUrl', site.destroyUrl === `https://destroy.spritefusion.com/?from=badge&url=${encodeURIComponent(site.siteUrl)}`);
   check('destroyUrl decodes back to siteUrl', decodeURIComponent(site.destroyUrl.split('url=')[1]) === site.siteUrl);
   check('siteUrl carries seed+options', site.siteUrl.includes(`seed=${site.seed}`) && site.siteUrl.includes('theme=retro'));
+
+  // 6. /api/direct 302-redirects to an absolute /s/ URL (the ?direct=1 flow)
+  const res3 = mockRes();
+  await directHandler({ query: { theme: 'geocities', density: 'cluttered', text: 'heavy', images: '12', chaos: '9' }, headers: { host: 'rng.casuconsulto.click', 'x-forwarded-proto': 'https' } }, res3);
+  const loc = res3.headers.Location || '';
+  check('direct returns 302', res3.statusCode === 302);
+  check('direct Location absolute /s/ URL', loc.startsWith('https://rng.casuconsulto.click/s/'));
+  check('direct Location carries resolved options', loc.includes('theme=geocities') && loc.includes('density=cluttered') && loc.includes('text=heavy') && loc.includes('images=12') && loc.includes('chaos=9'));
+  check('direct Location carries a seed', /[?&]seed=\d+/.test(loc));
+  check('direct destroy link round-trips', decodeURIComponent(`https://destroy.spritefusion.com/?from=badge&url=${encodeURIComponent(loc)}`.split('url=')[1]) === loc);
+
+  // 7. direct with an explicit seed is deterministic; without options it still redirects
+  const res4 = mockRes();
+  await directHandler({ query: { theme: 'retro', seed: '424242' }, headers: { host: 'rng.casuconsulto.click' } }, res4);
+  const res5 = mockRes();
+  await directHandler({ query: { theme: 'retro', seed: '424242' }, headers: { host: 'rng.casuconsulto.click' } }, res5);
+  check('direct same seed -> same Location', res4.headers.Location === res5.headers.Location && res4.headers.Location.includes('seed=424242'));
+  const res6 = mockRes();
+  await directHandler({ query: {}, headers: { host: 'rng.casuconsulto.click' } }, res6);
+  check('direct no options -> 302 to /s/', res6.statusCode === 302 && (res6.headers.Location || '').startsWith('https://rng.casuconsulto.click/s/'));
 
   console.log(failures === 0 ? '\nALL CHECKS PASSED' : `\n${failures} FAILURES`);
   process.exit(failures === 0 ? 0 : 1);
