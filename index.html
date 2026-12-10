@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Website Generator — roll a website, destroy it</title>
+<meta name="description" content="Every roll builds a complete, real website — hosted at its own URL, loaded with headings, images, forms and buttons — ready to be fed to Destroy Any Website.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rng.casuconsulto.click/">
+<meta property="og:site_name" content="Random Website Generator">
+<meta property="og:title" content="Random Website Generator — roll a website, destroy it">
+<meta property="og:description" content="Every roll builds a complete, real website — hosted at its own URL, loaded with headings, images, forms and buttons — ready to be fed to Destroy Any Website.">
+<meta property="og:image" content="https://rng.casuconsulto.click/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Random Website Generator — roll a website, then destroy it">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Random Website Generator — roll a website, destroy it">
+<meta name="twitter:description" content="Every roll builds a complete, real website — hosted at its own URL, loaded with headings, images, forms and buttons — ready to be fed to Destroy Any Website.">
+<meta name="twitter:image" content="https://rng.casuconsulto.click/og-image.png">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Random<br>Website<br>Generator</h1>
+    <p>Every roll builds a complete, real website — hosted at its own URL, loaded with headings, images, forms and buttons — ready to be fed to Destroy Any Website.</p>
+  </header>
+
+  <section class="card" aria-label="Generated site">
+    <div class="browser-chrome">
+      <div class="chrome-bar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot grey"></span>
+        <a class="chrome-url" id="site-url" href="#" target="_blank" rel="noopener">rng.casuconsulto.click</a>
+      </div>
+      <div class="preview-empty" id="preview-empty">Rolling your first site…</div>
+      <iframe class="preview-frame" id="preview-frame" title="Generated website preview" style="display:none"></iframe>
+    </div>
+    <div class="site-title" id="site-title">Building a website worth destroying…</div>
+    <div class="chips" id="site-chips"></div>
+    <div class="rolled" id="site-rolled"></div>
+    <div class="actions">
+      <a class="btn btn-danger" id="destroy-btn" href="#" target="_blank" rel="noopener">DESTROY THIS SITE</a>
+      <button type="button" class="btn-ghost" id="copy-url-btn">Copy site URL</button>
+    </div>
+    <p class="alert" id="generate-error" role="alert" hidden></p>
+  </section>
+
+  <section class="card" aria-label="Generator options">
+    <h2>Generator options</h2>
+    <div class="options-grid">
+      <div class="field">
+        <label for="theme">Theme / vibe</label>
+        <select id="theme">
+          <option value="random" selected>Random theme</option>
+          <option value="retro">Retro 90s</option>
+          <option value="corporate">Corporate</option>
+          <option value="blog">Blog</option>
+          <option value="store">Store</option>
+          <option value="geocities">Chaotic Geocities</option>
+        </select>
+      </div>
+      <div class="field">
+        <span class="label" id="density-label">Density</span>
+        <div class="seg" role="group" aria-labelledby="density-label">
+          <button type="button" data-seg="density" data-value="random" aria-pressed="true">Random</button>
+          <button type="button" data-seg="density" data-value="sparse" aria-pressed="false">Sparse</button>
+          <button type="button" data-seg="density" data-value="balanced" aria-pressed="false">Balanced</button>
+          <button type="button" data-seg="density" data-value="cluttered" aria-pressed="false">Cluttered</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="label" id="text-label">Text amount</span>
+        <div class="seg" role="group" aria-labelledby="text-label">
+          <button type="button" data-seg="text" data-value="random" aria-pressed="true">Random</button>
+          <button type="button" data-seg="text" data-value="light" aria-pressed="false">Light</button>
+          <button type="button" data-seg="text" data-value="medium" aria-pressed="false">Medium</button>
+          <button type="button" data-seg="text" data-value="heavy" aria-pressed="false">Heavy</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="label" id="images-label">Images</span>
+        <div class="slider-row">
+          <input type="range" id="images-slider" min="0" max="12" step="1" value="12" disabled aria-labelledby="images-label">
+          <span class="readout" id="images-readout">random</span>
+          <button type="button" class="toggle-random" id="images-random" aria-pressed="true">Random</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="label" id="chaos-label">Chaos level</span>
+        <div class="slider-row">
+          <input type="range" id="chaos-slider" min="0" max="10" step="1" value="10" disabled aria-labelledby="chaos-label">
+          <span class="readout" id="chaos-readout">random</span>
+          <button type="button" class="toggle-random" id="chaos-random" aria-pressed="true">Random</button>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="btn btn-accent btn-full" id="generate-btn">GENERATE A WEBSITE</button>
+    <p class="hint">Cluttered + high chaos = the best destruction ammo. Sparse corporate is for connoisseurs.</p>
+  </section>
+
+  <section class="card" aria-label="URL options">
+    <h2>Drive it from the URL</h2>
+    <p class="muted">Add options to this page's address and it generates a site with those qualities when it loads — no options at all means fully random. This is the query string for the settings above:</p>
+    <div class="url-row">
+      <code class="query" id="query-string">?theme=random&amp;density=random&amp;text=random</code>
+      <button type="button" class="btn-ghost" id="copy-query-btn">Copy</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Past generations">
+    <h2>Past generations</h2>
+    <div id="history-list"><p class="muted">Loading…</p></div>
+  </section>
+
+  <footer class="page">
+    <p>Random Website Generator · every roll is a real page at its own URL · <a href="https://destroy.spritefusion.com/" target="_blank" rel="noopener">Destroy Any Website</a></p>
+  </footer>
+</div>
+<script src="/assets/app.js"></script>
+</body>
+</html>
