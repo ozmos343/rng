@@ -3,6 +3,9 @@
 Port of the `random-website-generator` space to its own Vercel project at
 `https://rng.casuconsulto.click/`.
 
+- Live (Vercel): https://rng-one.vercel.app/ (until the subdomain DNS lands)
+- Repo: https://github.com/ozmos343/rng
+
 ## How it works
 
 - Tool page: `index.html` + `assets/site.css` + `assets/app.js`. Same
