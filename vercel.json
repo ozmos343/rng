@@ -1,1 +1,1 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","rewrites":[{"destination":"/api/direct","has":[{"key":"direct","type":"query","value":"1"}],"source":"/"},{"destination":"/api/site?slug=:slug","source":"/s/:slug"}]}
+{"$schema":"https://openapi.vercel.sh/vercel.json","redirects":[{"destination":"/api/direct","has":[{"key":"direct","type":"query","value":"1"}],"permanent":false,"source":"/"}],"rewrites":[{"destination":"/api/site?slug=:slug","source":"/s/:slug"}]}
