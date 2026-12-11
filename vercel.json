@@ -1,1 +1,35 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","redirects":[{"destination":"/api/direct","has":[{"key":"direct","type":"query","value":"1"}],"permanent":false,"source":"/"}],"rewrites":[{"destination":"/api/site?slug=:slug","source":"/s/:slug"}]}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "destination": "/api/direct",
+      "has": [
+        {
+          "key": "direct",
+          "type": "query",
+          "value": "1"
+        }
+      ],
+      "permanent": false,
+      "source": "/"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/direct",
+      "destination": "/api/router?route=direct"
+    },
+    {
+      "source": "/api/generate",
+      "destination": "/api/router?route=generate"
+    },
+    {
+      "source": "/api/site",
+      "destination": "/api/router?route=site"
+    },
+    {
+      "destination": "/api/router?route=site&slug=:slug",
+      "source": "/s/:slug"
+    }
+  ]
+}

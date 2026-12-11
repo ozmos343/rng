@@ -1,4 +1,6 @@
 // /api/site — renders one generated website as a real public HTML document.
+// consolidated dec 11, 2026: underscore module dispatched by router.js;
+// the public url is unchanged (vercel.json rewrite).
 // Deterministic: same seed + options = same page, so the URL is shareable
 // and Destroy Any Website can fetch it directly. No storage involved.
 'use strict';

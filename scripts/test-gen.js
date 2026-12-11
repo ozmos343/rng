@@ -1,9 +1,9 @@
 // Local smoke test for the rng generator + api handlers. Not deployed.
 'use strict';
 const gen = require('../api/_gen');
-const siteHandler = require('../api/site');
-const generateHandler = require('../api/generate');
-const directHandler = require('../api/direct');
+const siteHandler = require('../api/_site');
+const generateHandler = require('../api/_generate');
+const directHandler = require('../api/_direct');
 
 function mockRes() {
   return {

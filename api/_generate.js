@@ -1,11 +1,10 @@
-// /api/direct — the direct-redirect entry point.
-// GET /?direct=1&theme=&density=&text=&images=&chaos=&seed=
-// Rolls a site exactly like /api/generate (random 31-bit seed unless a valid
-// seed is supplied, "random"/missing fields rolled server-side) and answers
-// with a real server-side 302 redirect to the generated site's absolute URL.
-// This is a server redirect, not a client-side one, so Destroy Any Website
-// — which fetches the pasted URL itself — follows it to the generated site.
-// Without ?direct=1 this handler never runs: the tool page serves as usual.
+// /api/generate — mirrors the original space's generateSite action.
+// consolidated dec 11, 2026: underscore module dispatched by router.js;
+// the public url is unchanged (vercel.json rewrite).
+// GET ?theme=&density=&text=&images=&chaos= (each may be "random" or omitted).
+// Rolls a random 31-bit seed, resolves any "random" fields, and returns the
+// site object with an absolute siteUrl under this domain plus the
+// Destroy Any Website link carrying that absolute URL, url-encoded.
 'use strict';
 const gen = require('./_gen');
 
@@ -32,10 +31,7 @@ function siteUrlFor(req, slug, seed, opts) {
 
 module.exports = async (req, res) => {
   const q = req.query || {};
-  let seed = parseIntParam(q.seed);
-  if (seed === undefined || seed < 0 || seed >= 2147483647) {
-    seed = Math.floor(Math.random() * 2147483647);
-  }
+  const seed = Math.floor(Math.random() * 2147483647);
   const rng = gen.mulberry32(seed);
   const opts = gen.resolveOptions({
     seed,
@@ -46,8 +42,21 @@ module.exports = async (req, res) => {
     chaos: parseIntParam(q.chaos),
   });
   const slug = gen.makeSlug(rng);
+  const { title } = gen.generateSiteHtml(seed, opts);
   const siteUrl = siteUrlFor(req, slug, seed, opts);
-  res.setHeader('Location', siteUrl);
+  const destroyUrl = `https://destroy.spritefusion.com/?from=badge&url=${encodeURIComponent(siteUrl)}`;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
-  res.status(302).send('');
+  res.status(200).json({
+    slug, title,
+    theme: opts.theme,
+    density: opts.density,
+    textAmount: opts.textAmount,
+    imageCount: opts.imageCount,
+    chaos: opts.chaos,
+    seed,
+    siteUrl,
+    destroyUrl,
+    createdAt: new Date().toISOString(),
+  });
 };
