@@ -40,7 +40,7 @@ h1 {
   line-height: 0.95;
   letter-spacing: 1px;
   margin: 0 0 12px;
-  text-transform: uppercase;
+  text-transform: lowercase;
 }
 header p { max-width: 620px; margin: 0 auto; color: var(--muted); font-size: 17px; }
 h2 { font-size: 22px; margin: 0 0 8px; }
