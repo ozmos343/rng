@@ -1,0 +1,1456 @@
+/* rng themes — vendored from ozmos343/themes (central
+   repo ~/workspace/themes, github.com/ozmos343/themes). all 14
+   catalogue themes, generated with the rng adapter.
+   regenerate, don't hand-edit:
+   python3 build-themes.py   (in rng/)
+   model: theme = reskin, palette = color scheme inside a theme,
+   font follows theme. contract: CONTRACT.md in the themes repo. */
+
+
+/* hub theme — generated from ozmos343/themes
+   (themes/hub.json). regenerate, don't hand-edit:
+   python3 generate.py themes/hub.json --adapter rng --out <this file>
+   model: theme = reskin, palette = color scheme inside a
+   theme, font follows theme (preferred: gohu). */
+
+/* hub: The site language — halftone, hard shadows. */
+:root[data-theme="hub"] {
+  --bg: #050505;
+  --surface: #0b0b0a;
+  --card: #0e0e0c;
+  --border: #33332a;
+  --text: #eceade;
+  --muted: #a3a294;
+  --accent: #e8a020;
+  --danger: #ff5d5d;
+  --chip: #0d2b18;
+}
+
+/* hub structure tokens (the reskin layer; projects map these onto their components) */
+:root[data-theme="hub"] {
+  color-scheme: dark;
+  --theme-radius-card: 3px;
+  --theme-radius-control: 2px;
+  --theme-radius-sheet: 3px;
+  --theme-border-width: 2px;
+  --theme-border-style: solid;
+  --theme-border-emphasis-width: 2px;
+  --theme-shadow-style: hard;
+  --theme-shadow-value: 6px 6px 0 rgba(0,0,0,.9);
+  --theme-overlay-kind: halftone;
+  --theme-overlay-intensity: 0.3;
+  --theme-background-kind: halftone;
+  --theme-typography-heading-case: none;
+  --theme-typography-heading-letter-spacing: 0;
+  --theme-typography-button-case: uppercase;
+  --theme-typography-button-letter-spacing: .04em;
+  --theme-typography-heading-shadow: chroma;
+  --theme-typography-line-height: 1.5;
+  --theme-markers-section: "▸ ";
+  --theme-markers-group-closed: "";
+  --theme-markers-group-open: "";
+  --theme-markers-cursor: block-blink;
+  --theme-selection-background: highlight;
+  --theme-selection-color: background;
+  --theme-focus-outline-width: 2px;
+  --theme-focus-outline-color: info;
+  --theme-focus-outline-offset: 2px;
+  --theme-density-scale: normal;
+  --theme-density-row-padding-y: 12px;
+  --theme-chrome-topbar: plain;
+  --theme-chrome-card: plain;
+  --theme-chrome-card-blur: 0;
+  --radius: 3px;
+}
+
+:root[data-theme="hub"] ::selection{background: var(--accent);color: var(--bg)}
+:root[data-theme="hub"] :focus-visible{outline:2px solid var(--theme-info);outline-offset:2px}
+:root[data-theme="hub"] button{text-transform:uppercase;letter-spacing:.04em}
+
+/* phosphor theme — generated from ozmos343/themes
+   (themes/phosphor.json). regenerate, don't hand-edit:
+   python3 generate.py themes/phosphor.json --adapter rng --out <this file>
+   model: theme = reskin, palette = color scheme inside a
+   theme, font follows theme (preferred: gohu). */
+
+/* phosphor: CRT glow in green, amber or white. */
+:root[data-theme="phosphor"] {
+  --bg: #020a04;
+  --surface: #04150a;
+  --card: #03130a;
+  --border: #123d20;
+  --text: #b9ffc9;
+  --muted: #5da873;
+  --accent: #8a6d1b;
+  --danger: #ff5d5d;
+  --chip: #062d1a;
+}
+
+/* phosphor / Green */
+:root[data-theme="phosphor"][data-palette="green"] {
+  color-scheme: dark;
+  --bg: #020a04;
+  --surface: #04150a;
+  --card: #03130a;
+  --border: #123d20;
+  --text: #b9ffc9;
+  --muted: #5da873;
+  --accent: #8a6d1b;
+  --danger: #ff5d5d;
+  --chip: #062d1a;
+}
+
+/* phosphor / Amber */
+:root[data-theme="phosphor"][data-palette="amber"] {
+  --bg: #0d0700;
+  --surface: #170d02;
+  --card: #140c02;
+  --border: #3d2708;
+  --text: #ffd9a3;
+  --muted: #b08d57;
+  --accent: #8a6d1b;
+  --danger: #ff6b4a;
+  --chip: #2e1f04;
+}
+
+/* phosphor / White */
+:root[data-theme="phosphor"][data-palette="white"] {
+  --bg: #060606;
+  --surface: #101010;
+  --card: #0d0d0d;
+  --border: #2a2a28;
+  --text: #f0f0ea;
+  --muted: #9a9a92;
+  --accent: #6b6b52;
+  --danger: #ff8f8f;
+  --chip: #1e1e1e;
+}
+
+/* phosphor structure tokens (the reskin layer; projects map these onto their components) */
+:root[data-theme="phosphor"] {
+  color-scheme: dark;
+  --theme-radius-card: 8px;
+  --theme-radius-control: 5px;
+  --theme-radius-sheet: 8px;
+  --theme-border-width: 1px;
+  --theme-border-style: solid;
+  --theme-border-emphasis-width: 1px;
+  --theme-shadow-style: glow;
+  --theme-shadow-value: 0 0 18px rgba(0,255,102,.13);
+  --theme-overlay-kind: scanlines;
+  --theme-overlay-intensity: 0.5;
+  --theme-background-kind: flat;
+  --theme-typography-heading-case: none;
+  --theme-typography-heading-letter-spacing: 0;
+  --theme-typography-button-case: none;
+  --theme-typography-button-letter-spacing: 0;
+  --theme-typography-heading-shadow: glow;
+  --theme-typography-line-height: 1.55;
+  --theme-markers-section: "> ";
+  --theme-markers-group-closed: "";
+  --theme-markers-group-open: "";
+  --theme-markers-cursor: none;
+  --theme-selection-background: positive;
+  --theme-selection-color: background;
+  --theme-focus-outline-width: 2px;
+  --theme-focus-outline-color: info;
+  --theme-focus-outline-offset: 2px;
+  --theme-density-scale: normal;
+  --theme-density-row-padding-y: 12px;
+  --theme-chrome-topbar: plain;
+  --theme-chrome-card: plain;
+  --theme-chrome-card-blur: 0;
+  --radius: 8px;
+}
+
+:root[data-theme="phosphor"] ::selection{background: var(--theme-positive);color: var(--bg)}
+:root[data-theme="phosphor"] :focus-visible{outline:2px solid var(--theme-info);outline-offset:2px}
+
+/* terminal theme — generated from ozmos343/themes
+   (themes/terminal.json). regenerate, don't hand-edit:
+   python3 generate.py themes/terminal.json --adapter rng --out <this file>
+   model: theme = reskin, palette = color scheme inside a
+   theme, font follows theme (preferred: mononoki). */
+
+/* terminal: Classic terminal colour schemes. */
+:root[data-theme="terminal"] {
+  --bg: #002b36;
+  --surface: #09323d;
+  --card: #113942;
+  --border: #002b36;
+  --text: #94a3a4;
+  --muted: #a6b4b7;
+  --accent: #1a4049;
+  --danger: #ec918f;
+  --chip: #113942;
+}
+
+/* terminal / Afterglow */
+:root[data-theme="terminal"][data-palette="afterglow"] {
+  --bg: #212121;
+  --surface: #2d2d2d;
+  --card: #383838;
+  --border: #505050;
+  --text: #d0d0d0;
+  --muted: #b5b5b5;
+  --accent: #444444;
+  --danger: #dba1a1;
+  --chip: #383838;
+}
+
+/* terminal / Argonaut */
+:root[data-theme="terminal"][data-palette="argonaut"] {
+  --bg: #0e1019;
+  --surface: #1f2028;
+  --card: #2d2e35;
+  --border: #444444;
+  --text: #fffaf4;
+  --muted: #b7b4b2;
+  --accent: #3e3f45;
+  --danger: #ff666f;
+  --chip: #2d2e35;
+}
+
+/* terminal / Atom */
+:root[data-theme="terminal"][data-palette="atom"] {
+  --bg: #161719;
+  --surface: #222325;
+  --card: #2d2e2f;
+  --border: #000000;
+  --text: #c5c8c6;
+  --muted: #a5a7a6;
+  --accent: #393a3c;
+  --danger: #fd5ff1;
+  --chip: #2d2e2f;
+}
+
+/* terminal / Ayu Dark */
+:root[data-theme="terminal"][data-palette="ayu-dark"] {
+  --bg: #0b0e14;
+  --surface: #181a1f;
+  --card: #222529;
+  --border: #686868;
+  --text: #bfbdb6;
+  --muted: #9d9c9a;
+  --accent: #2f3134;
+  --danger: #eb757b;
+  --chip: #222529;
+}
+
+/* terminal / Ayu Light */
+:root[data-theme="terminal"][data-palette="ayu-light"] {
+  color-scheme: light;
+  --bg: #f8f9fa;
+  --surface: #edeef0;
+  --card: #e4e5e7;
+  --border: #686868;
+  --text: #5c6166;
+  --muted: #535759;
+  --accent: #d9dbdc;
+  --danger: #ae191a;
+  --chip: #e4e5e7;
+}
+
+/* terminal / Ayu Mirage */
+:root[data-theme="terminal"][data-palette="ayu-mirage"] {
+  --bg: #1f2430;
+  --surface: #2b303a;
+  --card: #353a43;
+  --border: #686868;
+  --text: #cccac2;
+  --muted: #b6b6b4;
+  --accent: #42454d;
+  --danger: #f2a298;
+  --chip: #353a43;
+}
+
+/* terminal / Batman */
+:root[data-theme="terminal"][data-palette="batman"] {
+  --bg: #1b1d1e;
+  --surface: #212324;
+  --card: #262829;
+  --border: #505354;
+  --text: #939393;
+  --muted: #a2a2a2;
+  --accent: #2c2d2e;
+  --danger: #e6dc44;
+  --chip: #262829;
+}
+
+/* terminal / Catppuccin Frappe */
+:root[data-theme="terminal"][data-palette="catppuccin-frappe"] {
+  --bg: #303446;
+  --surface: #3a3f52;
+  --card: #44485d;
+  --border: #626880;
+  --text: #c6d0f5;
+  --muted: #ccd0e0;
+  --accent: #4e5369;
+  --danger: #f3bebf;
+  --chip: #44485d;
+}
+
+/* terminal / Catppuccin Latte */
+:root[data-theme="terminal"][data-palette="catppuccin-latte"] {
+  color-scheme: light;
+  --bg: #eff1f5;
+  --surface: #e4e6eb;
+  --card: #dadce3;
+  --border: #acb0be;
+  --text: #4c4f69;
+  --muted: #50515f;
+  --accent: #ced1d9;
+  --danger: #a20b2c;
+  --chip: #dadce3;
+}
+
+/* terminal / Catppuccin Macchiato */
+:root[data-theme="terminal"][data-palette="catppuccin-macchiato"] {
+  --bg: #24273a;
+  --surface: #303347;
+  --card: #3a3d52;
+  --border: #5b6078;
+  --text: #cad3f5;
+  --muted: #bdc2d5;
+  --accent: #45495f;
+  --danger: #f2abb5;
+  --chip: #3a3d52;
+}
+
+/* terminal / Catppuccin Mocha */
+:root[data-theme="terminal"][data-palette="catppuccin-mocha"] {
+  --bg: #1e1e2e;
+  --surface: #2a2b3c;
+  --card: #353648;
+  --border: #585b70;
+  --text: #cdd6f4;
+  --muted: #b0b6c9;
+  --accent: #414356;
+  --danger: #f494af;
+  --chip: #353648;
+}
+
+/* terminal / Dracula */
+:root[data-theme="terminal"][data-palette="dracula"] {
+  --bg: #282a36;
+  --surface: #373843;
+  --card: #43454e;
+  --border: #6272a4;
+  --text: #f8f8f2;
+  --muted: #c9c9c9;
+  --accent: #52535c;
+  --danger: #ffa7a7;
+  --chip: #43454e;
+}
+
+/* terminal / Everforest Dark */
+:root[data-theme="terminal"][data-palette="everforest-dark"] {
+  --bg: #232a2e;
+  --surface: #2f3537;
+  --card: #3a3e3e;
+  --border: #a6b0a0;
+  --text: #d3c6aa;
+  --muted: #c2beb2;
+  --accent: #464947;
+  --danger: #eda1a1;
+  --chip: #3a3e3e;
+}
+
+/* terminal / Everforest Light */
+:root[data-theme="terminal"][data-palette="everforest-light"] {
+  color-scheme: light;
+  --bg: #efebd4;
+  --surface: #e5e2cd;
+  --card: #dcdac7;
+  --border: #a6b0a0;
+  --text: #526066;
+  --muted: #4b5356;
+  --accent: #d2d1c0;
+  --danger: #a11f22;
+  --chip: #dcdac7;
+}
+
+/* terminal / Gruvbox Dark */
+:root[data-theme="terminal"][data-palette="gruvbox-dark"] {
+  --bg: #282828;
+  --surface: #363532;
+  --card: #413f3a;
+  --border: #928374;
+  --text: #ebdbb2;
+  --muted: #c8c1ae;
+  --accent: #4f4c44;
+  --danger: #f2a8a5;
+  --chip: #413f3a;
+}
+
+/* terminal / Gruvbox Light */
+:root[data-theme="terminal"][data-palette="gruvbox-light"] {
+  color-scheme: light;
+  --bg: #fbf1c7;
+  --surface: #eee4bd;
+  --card: #e2d9b4;
+  --border: #928374;
+  --text: #3c3836;
+  --muted: #535046;
+  --accent: #d5ccaa;
+  --danger: #9f1c17;
+  --chip: #e2d9b4;
+}
+
+/* terminal / Kanagawa */
+:root[data-theme="terminal"][data-palette="kanagawa"] {
+  --bg: #1f1f28;
+  --surface: #2c2c32;
+  --card: #38373b;
+  --border: #727169;
+  --text: #dcd7ba;
+  --muted: #bab8aa;
+  --accent: #454445;
+  --danger: #de9597;
+  --chip: #38373b;
+}
+
+/* terminal / Kanagawa Lotus */
+:root[data-theme="terminal"][data-palette="kanagawa-lotus"] {
+  color-scheme: light;
+  --bg: #f2ecbc;
+  --surface: #e7e1b6;
+  --card: #ddd8b1;
+  --border: #8a8980;
+  --text: #545464;
+  --muted: #535252;
+  --accent: #d2ceaa;
+  --danger: #952b3a;
+  --chip: #ddd8b1;
+}
+
+/* terminal / Monokai */
+:root[data-theme="terminal"][data-palette="monokai"] {
+  --bg: #272822;
+  --surface: #363730;
+  --card: #43443d;
+  --border: #6e7066;
+  --text: #fdfff1;
+  --muted: #c7c8be;
+  --accent: #52534b;
+  --danger: #fc9dc0;
+  --chip: #43443d;
+}
+
+/* terminal / Night Owl */
+:root[data-theme="terminal"][data-palette="night-owl"] {
+  --bg: #011627;
+  --surface: #102435;
+  --card: #1d3040;
+  --border: #575656;
+  --text: #d6deeb;
+  --muted: #9ca7b4;
+  --accent: #2c3e4e;
+  --danger: #f37875;
+  --chip: #1d3040;
+}
+
+/* terminal / Nord */
+:root[data-theme="terminal"][data-palette="nord"] {
+  --bg: #2e3440;
+  --surface: #3a404c;
+  --card: #444a56;
+  --border: #4c566a;
+  --text: #d8dee9;
+  --muted: #cdd0d6;
+  --accent: #505662;
+  --danger: #e5bfc3;
+  --chip: #444a56;
+}
+
+/* terminal / One Dark */
+:root[data-theme="terminal"][data-palette="one-dark"] {
+  --bg: #21252b;
+  --surface: #2b2f35;
+  --card: #33373e;
+  --border: #767676;
+  --text: #abb2bf;
+  --muted: #b3b6bd;
+  --accent: #3d4149;
+  --danger: #e9969d;
+  --chip: #33373e;
+}
+
+/* terminal / One Light */
+:root[data-theme="terminal"][data-palette="one-light"] {
+  color-scheme: light;
+  --bg: #fafafa;
+  --surface: #eceded;
+  --card: #e1e1e2;
+  --border: #000000;
+  --text: #383a42;
+  --muted: #545659;
+  --accent: #d3d4d5;
+  --danger: #a6231b;
+  --chip: #e1e1e2;
+}
+
+/* terminal / Oxocarbon */
+:root[data-theme="terminal"][data-palette="oxocarbon"] {
+  --bg: #161616;
+  --surface: #252626;
+  --card: #333333;
+  --border: #585858;
+  --text: #f2f4f8;
+  --muted: #b0b1b4;
+  --accent: #424243;
+  --danger: #3ddbd9;
+  --chip: #333333;
+}
+
+/* terminal / Rose Pine */
+:root[data-theme="terminal"][data-palette="rose-pine"] {
+  --bg: #191724;
+  --surface: #272533;
+  --card: #33313f;
+  --border: #6e6a86;
+  --text: #e0def4;
+  --muted: #b0aebf;
+  --accent: #413f4e;
+  --danger: #ee8aa7;
+  --chip: #33313f;
+}
+
+/* terminal / Rose Pine Dawn */
+:root[data-theme="terminal"][data-palette="rose-pine-dawn"] {
+  color-scheme: light;
+  --bg: #faf4ed;
+  --surface: #efe9e5;
+  --card: #e5dfde;
+  --border: #9893a5;
+  --text: #575279;
+  --muted: #59546b;
+  --accent: #d9d4d6;
+  --danger: #8c4358;
+  --chip: #e5dfde;
+}
+
+/* terminal / Rose Pine Moon */
+:root[data-theme="terminal"][data-palette="rose-pine-moon"] {
+  --bg: #232136;
+  --surface: #302e43;
+  --card: #3c3a4f;
+  --border: #6e6a86;
+  --text: #e0def4;
+  --muted: #bebccc;
+  --accent: #49475c;
+  --danger: #f093ad;
+  --chip: #3c3a4f;
+}
+
+/* terminal / Solarized Dark */
+:root[data-theme="terminal"][data-palette="solarized-dark"] {
+  --bg: #002b36;
+  --surface: #09323d;
+  --card: #113942;
+  --border: #002b36;
+  --text: #94a3a4;
+  --muted: #a6b4b7;
+  --accent: #1a4049;
+  --danger: #ec918f;
+  --chip: #113942;
+}
+
+/* terminal / Solarized Light */
+:root[data-theme="terminal"][data-palette="solarized-light"] {
+  color-scheme: light;
+  --bg: #fdf6e3;
+  --surface: #f2eddc;
+  --card: #e9e6d7;
+  --border: #002b36;
+  --text: #54666b;
+  --muted: #4c5c60;
+  --accent: #dfddd0;
+  --danger: #a71f1c;
+  --chip: #e9e6d7;
+}
+
+/* terminal / Tango Dark */
+:root[data-theme="terminal"][data-palette="tango-dark"] {
+  --bg: #000000;
+  --surface: #121212;
+  --card: #212121;
+  --border: #555753;
+  --text: #ffffff;
+  --muted: #b2b2b2;
+  --accent: #333333;
+  --danger: #ff3333;
+  --chip: #212121;
+}
+
+/* terminal / Tokyo Night */
+:root[data-theme="terminal"][data-palette="tokyo-night"] {
+  --bg: #1a1b26;
+  --surface: #262734;
+  --card: #303241;
+  --border: #414868;
+  --text: #c0caf5;
+  --muted: #a7adc7;
+  --accent: #3b3e4f;
+  --danger: #f98a9e;
+  --chip: #303241;
+}
+
+/* terminal / Tomorrow Night */
+:root[data-theme="terminal"][data-palette="tomorrow-night"] {
+  --bg: #1d1f21;
+  --surface: #292b2d;
+  --card: #333536;
+  --border: #000000;
+  --text: #c5c8c6;
+  --muted: #b2b3b2;
+  --accent: #3f4142;
+  --danger: #dc9494;
+  --chip: #333536;
+}
+
+/* terminal / Tomorrow Night Bright */
+:root[data-theme="terminal"][data-palette="tomorrow-night-bright"] {
+  --bg: #000000;
+  --surface: #101010;
+  --card: #1e1e1e;
+  --border: #000000;
+  --text: #eaeaea;
+  --muted: #a4a4a4;
+  --accent: #2f2f2f;
+  --danger: #db666b;
+  --chip: #1e1e1e;
+}
+
+/* terminal / Ubuntu */
+:root[data-theme="terminal"][data-palette="ubuntu"] {
+  --bg: #300a24;
+  --surface: #3d1a32;
+  --card: #49283e;
+  --border: #555753;
+  --text: #eeeeec;
+  --muted: #b5aab0;
+  --accent: #56384c;
+  --danger: #ff7b7b;
+  --chip: #49283e;
+}
+
+/* terminal structure tokens (the reskin layer; projects map these onto their components) */
+:root[data-theme="terminal"] {
+  color-scheme: dark;
+  --theme-radius-card: 0px;
+  --theme-radius-control: 0px;
+  --theme-radius-sheet: 0px;
+  --theme-border-width: 1px;
+  --theme-border-style: solid;
+  --theme-border-emphasis-width: 1px;
+  --theme-shadow-style: none;
+  --theme-shadow-value: none;
+  --theme-overlay-kind: scanlines;
+  --theme-overlay-intensity: 0.15;
+  --theme-background-kind: flat;
+  --theme-typography-heading-case: none;
+  --theme-typography-heading-letter-spacing: 0;
+  --theme-typography-button-case: none;
+  --theme-typography-button-letter-spacing: 0;
+  --theme-typography-heading-shadow: none;
+  --theme-typography-line-height: 1.45;
+  --theme-markers-section: "$ ";
+  --theme-markers-group-closed: "";
+  --theme-markers-group-open: "";
+  --theme-markers-cursor: block-blink;
+  --theme-selection-background: positive;
+  --theme-selection-color: background;
+  --theme-focus-outline-width: 2px;
+  --theme-focus-outline-color: info;
+  --theme-focus-outline-offset: 2px;
+  --theme-density-scale: compact;
+  --theme-density-row-padding-y: 8px;
+  --theme-chrome-topbar: pane;
+  --theme-chrome-card: plain;
+  --theme-chrome-card-blur: 0;
+  --radius: 0px;
+}
+
+:root[data-theme="terminal"] ::selection{background: var(--theme-positive);color: var(--bg)}
+:root[data-theme="terminal"] :focus-visible{outline:2px solid var(--theme-info);outline-offset:2px}
+
+/* bbs theme — generated from ozmos343/themes
+   (themes/bbs.json). regenerate, don't hand-edit:
+   python3 generate.py themes/bbs.json --adapter rng --out <this file>
+   model: theme = reskin, palette = color scheme inside a
+   theme, font follows theme (preferred: bigblueterm). */
+
+/* bbs: Old-school ANSI board colours. */
+:root[data-theme="bbs"] {
+  --bg: #00002b;
+  --surface: #000040;
+  --card: #0a0a55;
+  --border: #2a2a8a;
+  --text: #e8e8d0;
+  --muted: #8a8ab8;
+  --accent: #ffd700;
+  --danger: #ff5555;
+  --chip: #0a0a55;
+}
+
+/* bbs / ANSI Blue */
+:root[data-theme="bbs"][data-palette="ansi"] {
+  color-scheme: dark;
+  --bg: #00002b;
+  --surface: #000040;
+  --card: #0a0a55;
+  --border: #2a2a8a;
+  --text: #e8e8d0;
+  --muted: #8a8ab8;
+  --accent: #ffd700;
+  --danger: #ff5555;
+  --chip: #0a0a55;
+}
+
+/* bbs / Teal */
+:root[data-theme="bbs"][data-palette="teal"] {
+  --bg: #00181c;
+  --surface: #00262b;
+  --card: #00202b;
+  --border: #0f4c52;
+  --text: #d0f4f0;
+  --muted: #7fb3ad;
+  --accent: #c9a227;
+  --danger: #ff6b81;
+  --chip: #06333d;
+}
+
+/* bbs / Magenta */
+:root[data-theme="bbs"][data-palette="magenta"] {
+  --bg: #1c002b;
+  --surface: #2b0040;
+  --card: #33004d;
+  --border: #5c2a8a;
+  --text: #f4d0f7;
+  --muted: #b88ac4;
+  --accent: #ffd700;
+  --danger: #ff5f5f;
+  --chip: #3d0a55;
+}
+
+/* bbs / Mono */
+:root[data-theme="bbs"][data-palette="mono"] {
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --card: #101010;
+  --border: #333333;
+  --text: #e8e8e8;
+  --muted: #949494;
+  --accent: #a8a86b;
+  --danger: #ff9f9f;
+  --chip: #222222;
+}
+
+/* bbs / Amber Phosphor */
+:root[data-theme="bbs"][data-palette="amber"] {
+  color-scheme: dark;
+  --bg: #120b00;
+  --surface: #231700;
+  --card: #312000;
+  --border: #6b4a00;
+  --text: #ffb000;
+  --muted: #b87e00;
+  --accent: #ff8c00;
+  --danger: #ff5c00;
+  --chip: #312000;
+}
+
+/* bbs / Green Phosphor */
+:root[data-theme="bbs"][data-palette="green"] {
+  color-scheme: dark;
+  --bg: #001203;
+  --surface: #04230a;
+  --card: #073110;
+  --border: #145c22;
+  --text: #33ff66;
+  --muted: #24b848;
+  --accent: #7dffb0;
+  --danger: #ff6b4a;
+  --chip: #073110;
+}
+
+/* bbs / White Phosphor */
+:root[data-theme="bbs"][data-palette="white"] {
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --surface: #1a1a1a;
+  --card: #282827;
+  --border: #4a4a4a;
+  --text: #f2f2e8;
+  --muted: #acaca5;
+  --accent: #ffffff;
+  --danger: #ff9a8a;
+  --chip: #282827;
+}
+
+/* bbs / Commodore 64 */
+:root[data-theme="bbs"][data-palette="c64"] {
+  color-scheme: dark;
+  --bg: #40318d;
+  --surface: #473995;
+  --card: #4e3f9c;
+  --border: #505050;
+  --text: #ccc4ff;
+  --muted: #b8afff;
+  --accent: #8b3f96;
+  --danger: #883932;
+  --chip: #4e3f9c;
+}
+
+/* bbs structure tokens (the reskin layer; projects map these onto their components) */
+:root[data-theme="bbs"] {
+  color-scheme: dark;
+  --theme-radius-card: 0px;
+  --theme-radius-control: 0px;
+  --theme-radius-sheet: 0px;
+  --theme-border-width: 3px;
+  --theme-border-style: double;
+  --theme-border-emphasis-width: 3px;
+  --theme-shadow-style: hard;
+  --theme-shadow-value: 4px 4px 0 rgba(0,0,0,.6);
+  --theme-overlay-kind: none;
+  --theme-overlay-intensity: 0.2;
+  --theme-background-kind: flat;
+  --theme-typography-heading-case: uppercase;
+  --theme-typography-heading-letter-spacing: .07em;
+  --theme-typography-button-case: none;
+  --theme-typography-button-letter-spacing: 0;
+  --theme-typography-heading-shadow: none;
+  --theme-typography-line-height: 1.45;
+  --theme-markers-section: "── ";
+  --theme-markers-group-closed: "[+] ";
+  --theme-markers-group-open: "[-] ";
+  --theme-markers-cursor: none;
+  --theme-selection-background: text;
+  --theme-selection-color: background;
+  --theme-focus-outline-width: 2px;
+  --theme-focus-outline-color: info;
+  --theme-focus-outline-offset: 2px;
+  --theme-density-scale: compact;
+  --theme-density-row-padding-y: 10px;
+  --theme-chrome-topbar: pane;
+  --theme-chrome-card: plain;
+  --theme-chrome-card-blur: 0;
+  --radius: 0px;
+}
+
+:root[data-theme="bbs"] ::selection{background: var(--text);color: var(--bg)}
+:root[data-theme="bbs"] :focus-visible{outline:2px solid var(--theme-info);outline-offset:2px}
+:root[data-theme="bbs"] h1,:root[data-theme="bbs"] h2{text-transform:uppercase;letter-spacing:.07em}
+
+/* classic theme — generated from ozmos343/themes
+   (themes/classic.json). regenerate, don't hand-edit:
+   python3 generate.py themes/classic.json --adapter rng --out <this file>
+   model: theme = reskin, palette = color scheme inside a
+   theme, font follows theme (preferred: system). */
+
+/* classic: The original dashboard look, light and dark. */
+:root[data-theme="classic"] {
+  --bg: #f6f7f3;
+  --surface: #fff;
+  --card: #eff1e6;
+  --border: #e8eae2;
+  --text: #242722;
+  --muted: #5e615b;
+  --accent: #eadf9f;
+  --danger: #c2274b;
+  --chip: #eef2ff;
+}
+
+@media (prefers-color-scheme: dark) {
+/* classic dark (scheme auto) */
+:root[data-theme="classic"] {
+  --bg: #1c1e1a;
+  --surface: #262824;
+  --card: #2c3325;
+  --border: #3a3d36;
+  --text: #eceee8;
+  --muted: #a9afa6;
+  --accent: #6b622f;
+  --danger: #ff2e88;
+  --chip: #26315e;
+}
+
+}
+
+/* classic structure tokens (the reskin layer; projects map these onto their components) */
+:root[data-theme="classic"] {
+  --theme-radius-card: 16px;
+  --theme-radius-control: 10px;
+  --theme-radius-sheet: 16px;
+  --theme-border-width: 1px;
+  --theme-border-style: solid;
+  --theme-border-emphasis-width: 1px;
+  --theme-shadow-style: soft;
+  --theme-shadow-value: 0 6px 24px #28302104;
+  --theme-overlay-kind: none;
+  --theme-overlay-intensity: 0.2;
+  --theme-background-kind: flat;
+  --theme-typography-heading-case: none;
+  --theme-typography-heading-letter-spacing: 0;
+  --theme-typography-button-case: none;
+  --theme-typography-button-letter-spacing: 0;
+  --theme-typography-heading-shadow: none;
+  --theme-typography-line-height: 1.5;
+  --theme-markers-section: "";
+  --theme-markers-group-closed: "";
+  --theme-markers-group-open: "";
+  --theme-markers-cursor: none;
+  --theme-selection-background: default;
+  --theme-selection-color: default;
+  --theme-focus-outline-width: 2px;
+  --theme-focus-outline-color: info;
+  --theme-focus-outline-offset: 2px;
+  --theme-density-scale: roomy;
+  --theme-density-row-padding-y: 11px;
+  --theme-chrome-topbar: plain;
+  --theme-chrome-card: plain;
+  --theme-chrome-card-blur: 0;
+  --radius: 16px;
+}
+
+:root[data-theme="classic"] :focus-visible{outline:2px solid var(--theme-info);outline-offset:2px}
+
+/* gameboy theme — generated from ozmos343/themes
+   (themes/gameboy.json). regenerate, don't hand-edit:
+   python3 generate.py themes/gameboy.json --adapter rng --out <this file>
+   model: theme = reskin, palette = color scheme inside a
+   theme, font follows theme (preferred: proggyclean). */
+
+/* gameboy: DMG greens, chunky pixels. */
+:root[data-theme="gameboy"] {
+  --bg: #9bbc0f;
+  --surface: #8bac0f;
+  --card: #8bac0f;
+  --border: #306230;
+  --text: #0f380f;
+  --muted: #122412;
+  --accent: #0f380f;
+  --danger: #0b280b;
+  --chip: #9bbc0f;
+}
+
+/* gameboy structure tokens (the reskin layer; projects map these onto their components) */
+:root[data-theme="gameboy"] {
+  color-scheme: light;
+  --theme-radius-card: 0px;
+  --theme-radius-control: 0px;
+  --theme-radius-sheet: 0px;
+  --theme-border-width: 3px;
+  --theme-border-style: solid;
+  --theme-border-emphasis-width: 3px;
+  --theme-shadow-style: hard;
+  --theme-shadow-value: 4px 4px 0 #0f380f;
+  --theme-overlay-kind: halftone;
+  --theme-overlay-intensity: 0.25;
+  --theme-background-kind: halftone;
+  --theme-typography-heading-case: uppercase;
+  --theme-typography-heading-letter-spacing: .05em;
+  --theme-typography-button-case: uppercase;
+  --theme-typography-button-letter-spacing: .04em;
+  --theme-typography-heading-shadow: none;
+  --theme-typography-line-height: 1.45;
+  --theme-markers-section: "▶ ";
+  --theme-markers-group-closed: "";
+  --theme-markers-group-open: "";
+  --theme-markers-cursor: none;
+  --theme-selection-background: text;
+  --theme-selection-color: background;
+  --theme-focus-outline-width: 2px;
+  --theme-focus-outline-color: info;
+  --theme-focus-outline-offset: 2px;
+  --theme-density-scale: compact;
+  --theme-density-row-padding-y: 9px;
+  --theme-chrome-topbar: plain;
+  --theme-chrome-card: plain;
+  --theme-chrome-card-blur: 0;
+  --radius: 0px;
+}
+
+:root[data-theme="gameboy"] ::selection{background: var(--text);color: var(--bg)}
+:root[data-theme="gameboy"] :focus-visible{outline:2px solid var(--theme-info);outline-offset:2px}
+:root[data-theme="gameboy"] h1,:root[data-theme="gameboy"] h2{text-transform:uppercase;letter-spacing:.05em}
+:root[data-theme="gameboy"] button{text-transform:uppercase;letter-spacing:.04em}
+
+/* c64 theme — generated from ozmos343/themes
+   (themes/c64.json). regenerate, don't hand-edit:
+   python3 generate.py themes/c64.json --adapter rng --out <this file>
+   model: theme = reskin, palette = color scheme inside a
+   theme, font follows theme (preferred: shuretechmono). */
+
+/* c64: Commodore blue, screen frame and all. */
+:root[data-theme="c64"] {
+  --bg: #352879;
+  --surface: #3a2f8f;
+  --card: #2a2070;
+  --border: #7c70da;
+  --text: #b8b0e8;
+  --muted: #c9c5e7;
+  --accent: #b8b0e8;
+  --danger: #ffb8b8;
+  --chip: #2a2070;
+}
+
+/* c64 structure tokens (the reskin layer; projects map these onto their components) */
+:root[data-theme="c64"] {
+  color-scheme: dark;
+  --theme-radius-card: 0px;
+  --theme-radius-control: 0px;
+  --theme-radius-sheet: 0px;
+  --theme-border-width: 2px;
+  --theme-border-style: double;
+  --theme-border-emphasis-width: 2px;
+  --theme-shadow-style: hard;
+  --theme-shadow-value: 4px 4px 0 rgba(0,0,0,.35);
+  --theme-overlay-kind: frame;
+  --theme-overlay-intensity: 1;
+  --theme-background-kind: flat;
+  --theme-typography-heading-case: uppercase;
+  --theme-typography-heading-letter-spacing: .06em;
+  --theme-typography-button-case: none;
+  --theme-typography-button-letter-spacing: 0;
+  --theme-typography-heading-shadow: none;
+  --theme-typography-line-height: 1.5;
+  --theme-markers-section: "█ ";
+  --theme-markers-group-closed: "";
+  --theme-markers-group-open: "";
+  --theme-markers-cursor: none;
+  --theme-selection-background: highlight;
+  --theme-selection-color: background;
+  --theme-focus-outline-width: 2px;
+  --theme-focus-outline-color: info;
+  --theme-focus-outline-offset: 2px;
+  --theme-density-scale: normal;
+  --theme-density-row-padding-y: 12px;
+  --theme-chrome-topbar: plain;
+  --theme-chrome-card: boxed-sections;
+  --theme-chrome-card-blur: 0;
+  --radius: 0px;
+}
+
+:root[data-theme="c64"] ::selection{background: var(--accent);color: var(--bg)}
+:root[data-theme="c64"] :focus-visible{outline:2px solid var(--theme-info);outline-offset:2px}
+:root[data-theme="c64"] h1,:root[data-theme="c64"] h2{text-transform:uppercase;letter-spacing:.06em}
+
+/* vhs theme — generated from ozmos343/themes
+   (themes/vhs.json). regenerate, don't hand-edit:
+   python3 generate.py themes/vhs.json --adapter rng --out <this file>
+   model: theme = reskin, palette = color scheme inside a
+   theme, font follows theme (preferred: hack). */
+
+/* vhs: Tracking lines, neon pink and cyan. */
+:root[data-theme="vhs"] {
+  --bg: #0d0d12;
+  --surface: #14141d;
+  --card: #10101a;
+  --border: #2c2c3d;
+  --text: #f2f0fa;
+  --muted: #9a97ad;
+  --accent: #ff2fb3;
+  --danger: #ff2fb3;
+  --chip: #122b36;
+}
+
+/* vhs structure tokens (the reskin layer; projects map these onto their components) */
+:root[data-theme="vhs"] {
+  color-scheme: dark;
+  --theme-radius-card: 6px;
+  --theme-radius-control: 4px;
+  --theme-radius-sheet: 6px;
+  --theme-border-width: 1px;
+  --theme-border-style: solid;
+  --theme-border-emphasis-width: 1px;
+  --theme-shadow-style: glow;
+  --theme-shadow-value: 0 0 16px rgba(255,47,179,.15);
+  --theme-overlay-kind: scanlines;
+  --theme-overlay-intensity: 0.35;
+  --theme-background-kind: flat;
+  --theme-typography-heading-case: none;
+  --theme-typography-heading-letter-spacing: 0;
+  --theme-typography-button-case: none;
+  --theme-typography-button-letter-spacing: 0;
+  --theme-typography-heading-shadow: chroma;
+  --theme-typography-line-height: 1.5;
+  --theme-markers-section: "▶ ";
+  --theme-markers-group-closed: "";
+  --theme-markers-group-open: "";
+  --theme-markers-cursor: none;
+  --theme-selection-background: highlight;
+  --theme-selection-color: background;
+  --theme-focus-outline-width: 2px;
+  --theme-focus-outline-color: info;
+  --theme-focus-outline-offset: 2px;
+  --theme-density-scale: normal;
+  --theme-density-row-padding-y: 12px;
+  --theme-chrome-topbar: plain;
+  --theme-chrome-card: boxed-sections;
+  --theme-chrome-card-blur: 0;
+  --radius: 6px;
+}
+
+:root[data-theme="vhs"] ::selection{background: var(--accent);color: var(--bg)}
+:root[data-theme="vhs"] :focus-visible{outline:2px solid var(--theme-info);outline-offset:2px}
+
+/* paper theme — generated from ozmos343/themes
+   (themes/paper.json). regenerate, don't hand-edit:
+   python3 generate.py themes/paper.json --adapter rng --out <this file>
+   model: theme = reskin, palette = color scheme inside a
+   theme, font follows theme (preferred: daddytimemono). */
+
+/* paper: Typewriter ink on a ruled sheet. */
+:root[data-theme="paper"] {
+  --bg: #f7f2e7;
+  --surface: #fffdf4;
+  --card: #f1ead8;
+  --border: #ddd3bd;
+  --text: #26221a;
+  --muted: #625e4e;
+  --accent: #d9c586;
+  --danger: #b03a2e;
+  --chip: #ece5d3;
+}
+
+/* paper structure tokens (the reskin layer; projects map these onto their components) */
+:root[data-theme="paper"] {
+  color-scheme: light;
+  --theme-radius-card: 2px;
+  --theme-radius-control: 1px;
+  --theme-radius-sheet: 2px;
+  --theme-border-width: 1px;
+  --theme-border-style: dashed;
+  --theme-border-emphasis-width: 1px;
+  --theme-shadow-style: hard;
+  --theme-shadow-value: 0 2px 0 rgba(38,34,26,.1);
+  --theme-overlay-kind: none;
+  --theme-overlay-intensity: 0.2;
+  --theme-background-kind: flat;
+  --theme-typography-heading-case: none;
+  --theme-typography-heading-letter-spacing: .01em;
+  --theme-typography-button-case: none;
+  --theme-typography-button-letter-spacing: 0;
+  --theme-typography-heading-shadow: none;
+  --theme-typography-line-height: 1.65;
+  --theme-markers-section: "§ ";
+  --theme-markers-group-closed: "";
+  --theme-markers-group-open: "";
+  --theme-markers-cursor: none;
+  --theme-selection-background: warning;
+  --theme-selection-color: background;
+  --theme-focus-outline-width: 2px;
+  --theme-focus-outline-color: info;
+  --theme-focus-outline-offset: 2px;
+  --theme-density-scale: roomy;
+  --theme-density-row-padding-y: 14px;
+  --theme-chrome-topbar: plain;
+  --theme-chrome-card: plain;
+  --theme-chrome-card-blur: 0;
+  --radius: 2px;
+}
+
+:root[data-theme="paper"] ::selection{background: var(--theme-warning);color: var(--bg)}
+:root[data-theme="paper"] :focus-visible{outline:2px solid var(--theme-info);outline-offset:2px}
+:root[data-theme="paper"] h1,:root[data-theme="paper"] h2{letter-spacing:.01em}
+
+/* midnight theme — generated from ozmos343/themes
+   (themes/midnight.json). regenerate, don't hand-edit:
+   python3 generate.py themes/midnight.json --adapter rng --out <this file>
+   model: theme = reskin, palette = color scheme inside a
+   theme, font follows theme (preferred: lekton). */
+
+/* midnight: Dark and minimal, almost no chrome. */
+:root[data-theme="midnight"] {
+  --bg: #0b0e13;
+  --surface: #10141b;
+  --card: #0e1219;
+  --border: #1e242e;
+  --text: #d7dde6;
+  --muted: #8e96a2;
+  --accent: #4a4020;
+  --danger: #dd6f7d;
+  --chip: #16203a;
+}
+
+/* midnight structure tokens (the reskin layer; projects map these onto their components) */
+:root[data-theme="midnight"] {
+  color-scheme: dark;
+  --theme-radius-card: 14px;
+  --theme-radius-control: 8px;
+  --theme-radius-sheet: 14px;
+  --theme-border-width: 1px;
+  --theme-border-style: solid;
+  --theme-border-emphasis-width: 1px;
+  --theme-shadow-style: none;
+  --theme-shadow-value: none;
+  --theme-overlay-kind: none;
+  --theme-overlay-intensity: 0.2;
+  --theme-background-kind: flat;
+  --theme-typography-heading-case: lowercase;
+  --theme-typography-heading-letter-spacing: .02em;
+  --theme-typography-button-case: none;
+  --theme-typography-button-letter-spacing: 0;
+  --theme-typography-heading-shadow: none;
+  --theme-typography-line-height: 1.6;
+  --theme-markers-section: "";
+  --theme-markers-group-closed: "";
+  --theme-markers-group-open: "";
+  --theme-markers-cursor: none;
+  --theme-selection-background: info;
+  --theme-selection-color: background;
+  --theme-focus-outline-width: 2px;
+  --theme-focus-outline-color: info;
+  --theme-focus-outline-offset: 2px;
+  --theme-density-scale: roomy;
+  --theme-density-row-padding-y: 14px;
+  --theme-chrome-topbar: plain;
+  --theme-chrome-card: plain;
+  --theme-chrome-card-blur: 0;
+  --radius: 14px;
+}
+
+:root[data-theme="midnight"] ::selection{background: var(--theme-info);color: var(--bg)}
+:root[data-theme="midnight"] :focus-visible{outline:2px solid var(--theme-info);outline-offset:2px}
+:root[data-theme="midnight"] h1,:root[data-theme="midnight"] h2{text-transform:lowercase;letter-spacing:.02em}
+
+/* synthwave theme — generated from ozmos343/themes
+   (themes/synthwave.json). regenerate, don't hand-edit:
+   python3 generate.py themes/synthwave.json --adapter rng --out <this file>
+   model: theme = reskin, palette = color scheme inside a
+   theme, font follows theme (preferred: fantasquesansm). */
+
+/* synthwave: Pink and cyan over a grid sunset. */
+:root[data-theme="synthwave"] {
+  --bg: #160a2e;
+  --surface: #1f1140;
+  --card: #1a0d33;
+  --border: #3a2166;
+  --text: #f5e9ff;
+  --muted: #a58fd0;
+  --accent: #ff2fb3;
+  --danger: #ff5c96;
+  --chip: #122a4a;
+}
+
+/* synthwave structure tokens (the reskin layer; projects map these onto their components) */
+:root[data-theme="synthwave"] {
+  color-scheme: dark;
+  --theme-radius-card: 10px;
+  --theme-radius-control: 6px;
+  --theme-radius-sheet: 10px;
+  --theme-border-width: 1px;
+  --theme-border-style: solid;
+  --theme-border-emphasis-width: 1px;
+  --theme-shadow-style: glow;
+  --theme-shadow-value: 0 0 18px rgba(0,229,255,.13);
+  --theme-overlay-kind: grid-floor;
+  --theme-overlay-intensity: 0.5;
+  --theme-background-kind: gradient;
+  --theme-typography-heading-case: none;
+  --theme-typography-heading-letter-spacing: 0;
+  --theme-typography-button-case: none;
+  --theme-typography-button-letter-spacing: 0;
+  --theme-typography-heading-shadow: glow;
+  --theme-typography-line-height: 1.5;
+  --theme-markers-section: "◆ ";
+  --theme-markers-group-closed: "";
+  --theme-markers-group-open: "";
+  --theme-markers-cursor: none;
+  --theme-selection-background: highlight;
+  --theme-selection-color: background;
+  --theme-focus-outline-width: 2px;
+  --theme-focus-outline-color: info;
+  --theme-focus-outline-offset: 2px;
+  --theme-density-scale: normal;
+  --theme-density-row-padding-y: 12px;
+  --theme-chrome-topbar: plain;
+  --theme-chrome-card: plain;
+  --theme-chrome-card-blur: 0;
+  --radius: 10px;
+}
+
+:root[data-theme="synthwave"] ::selection{background: var(--accent);color: var(--bg)}
+:root[data-theme="synthwave"] :focus-visible{outline:2px solid var(--theme-info);outline-offset:2px}
+
+/* studio theme — generated from ozmos343/themes
+   (themes/studio.json). regenerate, don't hand-edit:
+   python3 generate.py themes/studio.json --adapter rng --out <this file>
+   model: theme = reskin, palette = color scheme inside a
+   theme, font follows theme (preferred: hack). */
+
+/* studio: DAW / mixing console — channel strips, faders, VU meters. */
+:root[data-theme="studio"] {
+  --bg: #17181a;
+  --surface: #1f2023;
+  --card: #1a1b1e;
+  --border: #2e2f33;
+  --text: #e8e6e1;
+  --muted: #a9a69f;
+  --accent: #8a6d1b;
+  --danger: #ec7578;
+  --chip: #33270a;
+}
+
+/* studio structure tokens (the reskin layer; projects map these onto their components) */
+:root[data-theme="studio"] {
+  color-scheme: dark;
+  --theme-radius-card: 6px;
+  --theme-radius-control: 4px;
+  --theme-radius-sheet: 6px;
+  --theme-border-width: 1px;
+  --theme-border-style: solid;
+  --theme-border-emphasis-width: 6px;
+  --theme-shadow-style: inset;
+  --theme-shadow-value: 0 4px 0 rgba(0,0,0,.45);
+  --theme-overlay-kind: none;
+  --theme-overlay-intensity: 0.2;
+  --theme-background-kind: flat;
+  --theme-typography-heading-case: uppercase;
+  --theme-typography-heading-letter-spacing: .09em;
+  --theme-typography-button-case: none;
+  --theme-typography-button-letter-spacing: 0;
+  --theme-typography-heading-shadow: none;
+  --theme-typography-line-height: 1.5;
+  --theme-markers-section: "● ";
+  --theme-markers-group-closed: "";
+  --theme-markers-group-open: "";
+  --theme-markers-cursor: none;
+  --theme-selection-background: warning;
+  --theme-selection-color: background;
+  --theme-focus-outline-width: 2px;
+  --theme-focus-outline-color: info;
+  --theme-focus-outline-offset: 2px;
+  --theme-density-scale: compact;
+  --theme-density-row-padding-y: 10px;
+  --theme-chrome-topbar: boxed;
+  --theme-chrome-card: accent-edge;
+  --theme-chrome-card-blur: 0;
+  --radius: 6px;
+}
+
+:root[data-theme="studio"] ::selection{background: var(--theme-warning);color: var(--bg)}
+:root[data-theme="studio"] :focus-visible{outline:2px solid var(--theme-info);outline-offset:2px}
+:root[data-theme="studio"] h1,:root[data-theme="studio"] h2{text-transform:uppercase;letter-spacing:.09em}
+
+/* helm theme — generated from ozmos343/themes
+   (themes/helm.json). regenerate, don't hand-edit:
+   python3 generate.py themes/helm.json --adapter rng --out <this file>
+   model: theme = reskin, palette = color scheme inside a
+   theme, font follows theme (preferred: 3270). */
+
+/* helm: Futuristic control surface — HUD glass and glowing readouts. */
+:root[data-theme="helm"] {
+  --bg: #04090f;
+  --surface: #0a1926;
+  --card: #071522;
+  --border: #14405c;
+  --text: #d6f4ff;
+  --muted: #7ca0b5;
+  --accent: #00b3cc;
+  --danger: #ff4778;
+  --chip: #082a3d;
+}
+
+/* helm structure tokens (the reskin layer; projects map these onto their components) */
+:root[data-theme="helm"] {
+  color-scheme: dark;
+  --theme-radius-card: 4px;
+  --theme-radius-control: 2px;
+  --theme-radius-sheet: 4px;
+  --theme-border-width: 1px;
+  --theme-border-style: solid;
+  --theme-border-emphasis-width: 1px;
+  --theme-shadow-style: glow;
+  --theme-shadow-value: 0 0 14px rgba(0,229,255,.14);
+  --theme-overlay-kind: none;
+  --theme-overlay-intensity: 0.2;
+  --theme-background-kind: flat;
+  --theme-typography-heading-case: uppercase;
+  --theme-typography-heading-letter-spacing: .11em;
+  --theme-typography-button-case: uppercase;
+  --theme-typography-button-letter-spacing: .06em;
+  --theme-typography-heading-shadow: glow;
+  --theme-typography-line-height: 1.5;
+  --theme-markers-section: "◈ ";
+  --theme-markers-group-closed: "";
+  --theme-markers-group-open: "";
+  --theme-markers-cursor: none;
+  --theme-selection-background: info;
+  --theme-selection-color: background;
+  --theme-focus-outline-width: 2px;
+  --theme-focus-outline-color: info;
+  --theme-focus-outline-offset: 2px;
+  --theme-density-scale: normal;
+  --theme-density-row-padding-y: 12px;
+  --theme-chrome-topbar: plain;
+  --theme-chrome-card: glass;
+  --theme-chrome-card-blur: 5px;
+  --radius: 4px;
+}
+
+:root[data-theme="helm"] ::selection{background: var(--theme-info);color: var(--bg)}
+:root[data-theme="helm"] :focus-visible{outline:2px solid var(--theme-info);outline-offset:2px}
+:root[data-theme="helm"] h1,:root[data-theme="helm"] h2{text-transform:uppercase;letter-spacing:.11em}
+:root[data-theme="helm"] button{text-transform:uppercase;letter-spacing:.06em}
+
+/* playa theme — generated from ozmos343/themes
+   (themes/playa.json). regenerate, don't hand-edit:
+   python3 generate.py themes/playa.json --adapter rng --out <this file>
+   model: theme = reskin, palette = color scheme inside a
+   theme, font follows theme (preferred: gohu). */
+
+/* playa: la.playa's current look, kept exactly: true black, pale mint text, phosphor green + teal cyan + hot pink. the default before themes existed. */
+:root[data-theme="playa"] {
+  --bg: #050505;
+  --surface: #0a0a0a;
+  --card: #111111;
+  --border: #222222;
+  --text: #d8ffe9;
+  --muted: #9aa79f;
+  --accent: #ff00c8;
+  --danger: #ff5d8f;
+  --chip: #131a13;
+}
+
+/* playa structure tokens (the reskin layer; projects map these onto their components) */
+:root[data-theme="playa"] {
+  color-scheme: dark;
+  --theme-radius-card: 8px;
+  --theme-radius-control: 8px;
+  --theme-radius-sheet: 14px;
+  --theme-border-width: 1px;
+  --theme-border-style: solid;
+  --theme-border-emphasis-width: 1px;
+  --theme-shadow-style: soft;
+  --theme-shadow-value: 0 8px 28px rgba(0,0,0,.65);
+  --theme-overlay-kind: none;
+  --theme-overlay-intensity: 0.2;
+  --theme-background-kind: flat;
+  --theme-typography-heading-case: none;
+  --theme-typography-heading-letter-spacing: 0;
+  --theme-typography-button-case: none;
+  --theme-typography-button-letter-spacing: 0;
+  --theme-typography-heading-shadow: none;
+  --theme-typography-line-height: 1.5;
+  --theme-markers-section: "";
+  --theme-markers-group-closed: "";
+  --theme-markers-group-open: "";
+  --theme-markers-cursor: none;
+  --theme-selection-background: default;
+  --theme-selection-color: default;
+  --theme-focus-outline-width: 2px;
+  --theme-focus-outline-color: info;
+  --theme-focus-outline-offset: 2px;
+  --theme-density-scale: normal;
+  --theme-density-row-padding-y: 12px;
+  --theme-chrome-topbar: plain;
+  --theme-chrome-card: plain;
+  --theme-chrome-card-blur: 0;
+  --radius: 8px;
+}
+
+:root[data-theme="playa"] :focus-visible{outline:2px solid var(--theme-info);outline-offset:2px}
