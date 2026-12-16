@@ -1,43 +1,54 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "redirects": [
+ "$schema": "https://openapi.vercel.sh/vercel.json",
+ "redirects": [
+  {
+   "destination": "/api/direct",
+   "has": [
     {
-      "destination": "/api/direct",
-      "has": [
-        {
-          "key": "direct",
-          "type": "query",
-          "value": "1"
-        }
-      ],
-      "permanent": false,
-      "source": "/"
+     "key": "direct",
+     "type": "query",
+     "value": "1"
     }
-  ],
-  "rewrites": [
+   ],
+   "permanent": false,
+   "source": "/"
+  }
+ ],
+ "rewrites": [
+  {
+   "source": "/api/direct",
+   "destination": "/api/router?route=direct"
+  },
+  {
+   "source": "/api/generate",
+   "destination": "/api/router?route=generate"
+  },
+  {
+   "source": "/api/site",
+   "destination": "/api/router?route=site"
+  },
+  {
+   "destination": "/api/router?route=site&slug=:slug",
+   "source": "/s/:slug"
+  },
+  {
+   "source": "/",
+   "destination": "https://api.casuconsulto.click/ssr/rng/"
+  },
+  {
+   "source": "/:path((?!api/|s/).*)",
+   "destination": "https://api.casuconsulto.click/ssr/rng/:path"
+  }
+ ],
+ "headers": [
+  {
+   "headers": [
     {
-      "source": "/api/direct",
-      "destination": "/api/router?route=direct"
-    },
-    {
-      "source": "/api/generate",
-      "destination": "/api/router?route=generate"
-    },
-    {
-      "source": "/api/site",
-      "destination": "/api/router?route=site"
-    },
-    {
-      "destination": "/api/router?route=site&slug=:slug",
-      "source": "/s/:slug"
-    },
-    {
-      "source": "/",
-      "destination": "https://api.casuconsulto.click/ssr/rng/"
-    },
-    {
-      "source": "/:path((?!api/|s/).*)",
-      "destination": "https://api.casuconsulto.click/ssr/rng/:path"
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
     }
-  ]
+   ],
+   "source": "/assets/fonts/(.*)"
+  }
+ ]
 }
